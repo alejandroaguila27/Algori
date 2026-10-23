@@ -1,0 +1,41 @@
+<footer class="site-footer">
+  <div class="shell">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img class="logo logo-light" src="/brand/algori_logo_modo_claro.svg" alt="Algori" />
+        <img class="logo logo-dark" src="/brand/algori_logo_modo_oscuro.svg" alt="Algori" />
+        <p class="tagline">{{ t().footer.tagline }}</p>
+
+        <a class="footer-whatsapp" [href]="whatsappUrl()" target="_blank" rel="noreferrer">
+          <app-icon name="whatsapp" />
+          {{ t().contact.whatsapp }}
+        </a>
+      </div>
+
+      <nav class="footer-col" [attr.aria-label]="t().footer.site">
+        <h3>{{ t().footer.site }}</h3>
+        @for (link of t().nav.links; track link.target) {
+          <button type="button" (click)="goTo(link.target)">{{ link.label }}</button>
+        }
+      </nav>
+
+      <nav class="footer-col" [attr.aria-label]="t().footer.legal">
+        <h3>{{ t().footer.legal }}</h3>
+        <a routerLink="/privacidad">{{ t().footer.privacy }}</a>
+        <a routerLink="/terminos">{{ t().footer.terms }}</a>
+      </nav>
+
+      <div class="footer-col" [attr.aria-label]="t().footer.contactTitle">
+        <h3>{{ t().footer.contactTitle }}</h3>
+        <a href="mailto:hola@algori.mx">hola&#64;algori.mx</a>
+        <a href="tel:+525617310144">+52 56 1731 0144</a>
+        <span>{{ t().contact.cards[2].value }}</span>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© {{ currentYear }} Algori. {{ t().footer.rights }}</p>
+      <p class="made">{{ t().footer.made }}</p>
+    </div>
+  </div>
+</footer>

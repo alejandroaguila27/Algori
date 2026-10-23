@@ -1,128 +1,50 @@
-import { AfterViewInit, Component } from '@angular/core';
-import Swal from 'sweetalert2';
+import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import { I18nService } from '../../core/i18n.service';
+import { IconComponent } from '../../shared/icon.component';
+import { RevealDirective } from '../../shared/reveal.directive';
+
+type ClientLogo = {
+  name: string;
+  src: string;
+};
 
 @Component({
   selector: 'app-home',
-  imports: [],
+  imports: [IconComponent, RevealDirective],
   templateUrl: './home.component.html',
-  styleUrl: './home.component.css'
+  styleUrl: './home.component.css',
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
-export class HomeComponent implements AfterViewInit {
+export class HomeComponent {
+  private readonly i18n = inject(I18nService);
 
-  ngAfterViewInit() {
-    this.setupMobileMenu();
-    this.setupContactForm();
-  }
+  protected readonly t = this.i18n.content;
 
-  private setupMobileMenu() {
-    const menuToggle = document.getElementById('menuToggle');
-    const sidebar = document.getElementById('sidebar');
-    const overlay = document.getElementById('overlay');
-    
-    if (menuToggle && sidebar && overlay) {
-      menuToggle.addEventListener('click', () => {
-        sidebar.classList.toggle('-left-24');
-        sidebar.classList.toggle('left-0');
-        overlay.classList.toggle('hidden');
-      });
-      
-      overlay.addEventListener('click', () => {
-        sidebar.classList.add('-left-24');
-        sidebar.classList.remove('left-0');
-        overlay.classList.add('hidden');
-      });
-    }
-  }
+  /** Cambia a true para volver a mostrar el carrusel de clientes. */
+  protected readonly showClients = false;
 
-  scrollTo(sectionId: string) {
-    const element = document.getElementById(sectionId);
-    if (element) {
-      // Cerrar el menú en móvil si está abierto
-      const sidebar = document.getElementById('sidebar');
-      const overlay = document.getElementById('overlay');
-      if (sidebar && overlay) {
-        sidebar.classList.add('-left-24');
-        sidebar.classList.remove('left-0');
-        overlay.classList.add('hidden');
-      }
+  protected readonly clientLogos: ClientLogo[] = [
+    { name: 'CICEPD · Congreso Internacional', src: '/clients/cicepd.png' },
+    { name: 'CONISEN · Investigar para formar', src: '/clients/conisen.png' },
+    { name: 'SEED · Secretaría de Educación del Estado de Durango', src: '/clients/seed.png' },
+    { name: 'CONFIEN · La Paz, BCS', src: '/clients/confien.png' }
+  ];
 
-      // Scroll suave a la sección
-      element.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  }
+  /**
+   * Lista repetida para lograr un carrusel infinito sin cortes: la animación
+   * desplaza -50%, así que cada mitad debe ser más ancha que el viewport.
+   */
+  protected readonly marqueeLogos = Array(6).fill(this.clientLogos).flat() as ClientLogo[];
 
-  private setupContactForm() {
-    const form = document.getElementById('contactForm') as HTMLFormElement;
-    
-    form.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      
-      // Mostrar spinner
-      const submitText = document.getElementById('submitText');
-      const submitSpinner = document.getElementById('submitSpinner');
-      const submitButton = form.querySelector('button[type="submit"]') as HTMLButtonElement;
-      
-      if (submitText) {
-        submitText.textContent = 'Enviando...';
-      }
-      if (submitSpinner) {
-        submitSpinner.classList.remove('hidden');
-      }
-      submitButton.disabled = true;
-      
-      // Mostrar alerta de carga
-      Swal.fire({
-        title: 'Enviando mensaje',
-        html: 'Por favor espera un momento...',
-        allowOutsideClick: false,
-        didOpen: () => {
-          Swal.showLoading();
-        }
-      });
-      
-      try {
-        const formData = new FormData(form);
-        
-        // Enviar datos a FormSubmit
-        const response = await fetch('https://formsubmit.co/ajax/alejandro.aguila.dev@gmail.com', {
-          method: 'POST',
-          body: formData
-        });
-        
-        const result = await response.json();
-        
-        if (response.ok) {
-          // Mostrar alerta de éxito
-          Swal.fire({
-            icon: 'success',
-            title: '¡Mensaje enviado!',
-            text: 'Te responderemos lo antes posible',
-            confirmButtonColor: '#0d9488', // Color teal-600
-          });
-          
-          // Limpiar formulario
-          form.reset();
-        } else {
-          throw new Error(result.message || 'Error al enviar el mensaje');
-        }
-      } catch (error) {
-        // Mostrar alerta de error
-        Swal.fire({
-          icon: 'error',
-          title: 'Error',
-          text: 'Hubo un problema al enviar tu mensaje. Por favor intenta nuevamente o contáctanos por WhatsApp.',
-          confirmButtonColor: '#0d9488',
-        });
-      } finally {
-        // Restaurar botón
-        if (submitText) {
-          submitText.textContent = 'Enviar Mensaje';
-        }
-        if (submitSpinner) {
-          submitSpinner.classList.add('hidden');
-        }
-        submitButton.disabled = false;
-      }
-    });
+  protected readonly waSpecialistUrl = computed(
+    () => `https://wa.me/5215617310144?text=${encodeURIComponent(this.t().wa.specialist)}`
+  );
+
+  protected readonly waGeneralUrl = computed(
+    () => `https://wa.me/5215617310144?text=${encodeURIComponent(this.t().wa.general)}`
+  );
+
+  protected scrollTo(target: string): void {
+    document.getElementById(target)?.scrollIntoView({ behavior: 'smooth' });
   }
 }

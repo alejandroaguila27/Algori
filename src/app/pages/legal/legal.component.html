@@ -1,0 +1,52 @@
+<div class="legal-page">
+  <div class="shell legal-shell">
+    <a class="back-link" routerLink="/">
+      <app-icon name="arrow" />
+      {{ t().legalShared.back }}
+    </a>
+
+    <header class="legal-head">
+      <h1>{{ doc().title }}</h1>
+      <p class="updated">{{ t().legalShared.updated }}</p>
+      <p class="intro">{{ doc().intro }}</p>
+    </header>
+
+    <div class="legal-body">
+      @for (section of doc().sections; track section.title) {
+        <section class="legal-section">
+          <h2>{{ section.title }}</h2>
+
+          @for (paragraph of section.paragraphs ?? []; track paragraph) {
+            <p>{{ paragraph }}</p>
+          }
+
+          @if (section.bullets?.length) {
+            <ul>
+              @for (bullet of section.bullets; track bullet) {
+                <li>{{ bullet }}</li>
+              }
+            </ul>
+          }
+
+          @if (section.after) {
+            <p>{{ section.after }}</p>
+          }
+        </section>
+      }
+
+      <section class="legal-section legal-contact">
+        <p>{{ t().legalShared.contactOutro }}</p>
+        <div class="contact-links">
+          <a href="mailto:hola@algori.mx">
+            <app-icon name="mail" />
+            hola&#64;algori.mx
+          </a>
+          <a href="tel:+525617310144">
+            <app-icon name="phone" />
+            +52 56 1731 0144
+          </a>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,226 @@
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.3s ease, background-color 0.3s ease;
+}
+
+.site-header.is-scrolled {
+  border-bottom-color: var(--line-soft);
+  box-shadow: 0 4px 24px rgba(18, 53, 91, 0.06);
+}
+
+.header-shell {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  height: var(--header-h);
+}
+
+/* --- Marca --------------------------------------------------------------- */
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+}
+
+.logo {
+  height: 40px;
+  width: auto;
+}
+
+.logo-dark {
+  display: none;
+}
+
+:root[data-theme='dark'] .logo-light,
+[data-theme='dark'] .logo-light {
+  display: none;
+}
+
+:root[data-theme='dark'] .logo-dark,
+[data-theme='dark'] .logo-dark {
+  display: block;
+}
+
+/* --- Navegación de escritorio -------------------------------------------- */
+
+.desktop-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-inline: auto;
+}
+
+.nav-link {
+  padding: 0.5rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text);
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.nav-link:hover {
+  color: var(--brand);
+  background: var(--brand-soft);
+}
+
+/* --- Acciones ------------------------------------------------------------- */
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-left: auto;
+}
+
+.lang-switch {
+  display: inline-flex;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--card-soft);
+}
+
+.lang-switch button {
+  padding: 0.3rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  transition: color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.lang-switch button.is-active {
+  background: var(--grad);
+  color: #ffffff;
+  box-shadow: 0 4px 12px -4px rgba(47, 128, 237, 0.6);
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--card-soft);
+  color: var(--ink);
+  transition: color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.theme-toggle:hover {
+  color: var(--brand);
+  border-color: var(--brand);
+  transform: rotate(12deg);
+}
+
+.theme-toggle app-icon {
+  width: 19px;
+  height: 19px;
+}
+
+.header-cta {
+  padding: 0.65rem 1.25rem;
+  font-size: 0.9rem;
+}
+
+/* --- Menú móvil ------------------------------------------------------------ */
+
+.menu-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+
+.mobile-panel {
+  display: none;
+  overflow: hidden;
+  max-height: 0;
+  opacity: 0;
+  transition: max-height 0.35s ease, opacity 0.3s ease;
+  border-bottom: 1px solid transparent;
+}
+
+.mobile-panel.is-open {
+  max-height: 480px;
+  opacity: 1;
+  border-bottom-color: var(--line-soft);
+}
+
+.mobile-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.75rem 1.5rem 1.5rem;
+}
+
+.mobile-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.85rem 0.85rem;
+  border-radius: 12px;
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--ink);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.mobile-link app-icon {
+  width: 18px;
+  height: 18px;
+  color: var(--muted);
+}
+
+.mobile-link:hover {
+  background: var(--brand-soft);
+  color: var(--brand);
+}
+
+.mobile-cta {
+  margin-top: 0.75rem;
+}
+
+/* --- Responsive ------------------------------------------------------------ */
+
+@media (max-width: 1080px) {
+  .desktop-nav {
+    display: none;
+  }
+
+  .header-cta {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+  }
+
+  .mobile-panel {
+    display: block;
+  }
+}
+
+@media (max-width: 420px) {
+  .logo {
+    height: 34px;
+  }
+
+  .header-shell {
+    gap: 0.75rem;
+  }
+}
