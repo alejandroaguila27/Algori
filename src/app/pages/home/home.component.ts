@@ -37,11 +37,11 @@ export class HomeComponent {
   protected readonly marqueeLogos = Array(6).fill(this.clientLogos).flat() as ClientLogo[];
 
   protected readonly waSpecialistUrl = computed(
-    () => `https://wa.me/5215617310144?text=${encodeURIComponent(this.t().wa.specialist)}`
+    () => `https://wa.me/5215530231562?text=${encodeURIComponent(this.t().wa.specialist)}`
   );
 
   protected readonly waGeneralUrl = computed(
-    () => `https://wa.me/5215617310144?text=${encodeURIComponent(this.t().wa.general)}`
+    () => `https://wa.me/5215530231562?text=${encodeURIComponent(this.t().wa.general)}`
   );
 
   protected scrollTo(target: string): void {

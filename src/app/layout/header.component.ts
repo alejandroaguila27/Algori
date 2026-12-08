@@ -25,7 +25,7 @@ export class HeaderComponent {
   protected readonly isMenuOpen = signal(false);
 
   protected readonly whatsappUrl = computed(
-    () => `https://wa.me/5215617310144?text=${encodeURIComponent(this.t().wa.general)}`
+    () => `https://wa.me/5215530231562?text=${encodeURIComponent(this.t().wa.general)}`
   );
 
   @HostListener('window:scroll')

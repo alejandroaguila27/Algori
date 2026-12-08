@@ -18,7 +18,7 @@ export class FooterComponent {
   protected readonly currentYear = new Date().getFullYear();
 
   protected readonly whatsappUrl = computed(
-    () => `https://wa.me/5215617310144?text=${encodeURIComponent(this.t().wa.general)}`
+    () => `https://wa.me/5215530231562?text=${encodeURIComponent(this.t().wa.general)}`
   );
 
   protected goTo(target: string): void {

@@ -15,9 +15,13 @@ la paleta verde petróleo y cobre ámbar, Quicksand para títulos y Plus Jakarta
 para textos. Las fuentes se sirven localmente y las referencias de marca incluyen
 una versión derivada del contenido para renovar la caché.
 
-- Compilación de producción: `npm run build -- --output-path tmp/validacion-landing`.
-- JavaScript principal: `main-RUZXUGQU.js`.
-- SHA-256 de `index.html`: `f8f1de2af0e9ee03bb1af4e5f753f9fe0b274253c1355f9288d25cb22647fda8`.
+El correo de contacto es `contacto@algori.mx` y el teléfono para llamadas y
+WhatsApp es `+52 55 3023 1562`. Se actualizaron los enlaces y textos de inicio,
+privacidad y términos en español e inglés.
+
+- Compilación de producción: `npm run build -- --output-path tmp/validacion-contacto`.
+- JavaScript principal: `main-5E22V3XW.js`.
+- SHA-256 de `index.html`: `574a3d68604edae786070cc2285196fc2a0e9be0f127e3e6f0abba1c3f838ca2`.
 - Los 21 archivos se cotejaron por SHA-256 en el destino y desde el sitio público.
 - Se verificaron `/`, `/privacidad`, `/terminos`, el dominio con `www`, escritorio,
   móvil, temas, idioma, menú, imágenes y carga de fuentes.

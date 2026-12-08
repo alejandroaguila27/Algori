@@ -310,16 +310,16 @@ const es: SiteContent = {
       {
         icon: 'mail',
         label: 'Correo',
-        value: 'hola@algori.mx',
+        value: 'contacto@algori.mx',
         detail: 'Proyectos, propuestas y seguimiento.',
-        href: 'mailto:hola@algori.mx'
+        href: 'mailto:contacto@algori.mx'
       },
       {
         icon: 'phone',
         label: 'Teléfono',
-        value: '+52 56 1731 0144',
+        value: '+52 55 3023 1562',
         detail: 'Respuesta directa para nuevos proyectos.',
-        href: 'tel:+525617310144'
+        href: 'tel:+525530231562'
       },
       {
         icon: 'pin',
@@ -344,7 +344,7 @@ const es: SiteContent = {
   legalShared: {
     back: 'Volver al inicio',
     updated: 'Última actualización: mayo 2026',
-    contactOutro: 'Para cualquier duda, escríbenos a hola@algori.mx o llámanos al +52 56 1731 0144.'
+    contactOutro: 'Para cualquier duda, escríbenos a contacto@algori.mx o llámanos al +52 55 3023 1562.'
   },
   privacy: {
     title: 'Política de privacidad',
@@ -395,7 +395,7 @@ const es: SiteContent = {
           'Oponerte al procesamiento de tus datos.',
           'Solicitar la limitación del procesamiento de tus datos.'
         ],
-        after: 'Para ejercer estos derechos, contáctanos por correo a hola@algori.mx.'
+        after: 'Para ejercer estos derechos, contáctanos por correo a contacto@algori.mx.'
       },
       {
         title: '6. Cookies',
@@ -669,16 +669,16 @@ const en: SiteContent = {
       {
         icon: 'mail',
         label: 'Email',
-        value: 'hola@algori.mx',
+        value: 'contacto@algori.mx',
         detail: 'Projects, proposals and follow-up.',
-        href: 'mailto:hola@algori.mx'
+        href: 'mailto:contacto@algori.mx'
       },
       {
         icon: 'phone',
         label: 'Phone',
-        value: '+52 56 1731 0144',
+        value: '+52 55 3023 1562',
         detail: 'Direct response for new projects.',
-        href: 'tel:+525617310144'
+        href: 'tel:+525530231562'
       },
       {
         icon: 'pin',
@@ -702,7 +702,7 @@ const en: SiteContent = {
   legalShared: {
     back: 'Back to home',
     updated: 'Last updated: May 2026',
-    contactOutro: 'For any questions, write to hola@algori.mx or call us at +52 56 1731 0144.'
+    contactOutro: 'For any questions, write to contacto@algori.mx or call us at +52 55 3023 1562.'
   },
   privacy: {
     title: 'Privacy policy',
@@ -753,7 +753,7 @@ const en: SiteContent = {
           'Object to the processing of your data.',
           'Request the restriction of the processing of your data.'
         ],
-        after: 'To exercise these rights, contact us at hola@algori.mx.'
+        after: 'To exercise these rights, contact us at contacto@algori.mx.'
       },
       {
         title: '6. Cookies',
