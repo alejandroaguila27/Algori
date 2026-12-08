@@ -8,13 +8,13 @@
   <meta
     name="description"
     content="Algori diseña y desarrolla sistemas, plataformas y soluciones de inteligencia artificial a la medida para empresas e instituciones. Convertimos datos en oportunidades y resultados de impacto." />
-  <meta name="theme-color" content="#12355B">
+  <meta name="theme-color" content="#0F3D3E">
 
-  <link rel="icon" type="image/svg+xml" href="/brand/algori_isotipo_modo_claro.svg">
-  <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png">
+  <link id="brand-icon" rel="icon" type="image/svg+xml" href="/brand/algori_isotipo_modo_claro.svg?v=122361bc97a7">
+  <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png?v=fd94285c9ad1">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" href="/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/quicksand-bold-latin.woff2" as="font" type="font/woff2" crossorigin>
 
   <script>
     // Aplica tema e idioma antes de que arranque Angular para evitar parpadeos.
@@ -25,6 +25,8 @@
           theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
         }
         document.documentElement.setAttribute('data-theme', theme);
+        document.querySelector('meta[name="theme-color"]').setAttribute('content', theme === 'dark' ? '#1A1D1E' : '#0F3D3E');
+        document.getElementById('brand-icon').setAttribute('href', theme === 'dark' ? '/brand/algori_isotipo_modo_oscuro.svg?v=a3ad4d3584eb' : '/brand/algori_isotipo_modo_claro.svg?v=122361bc97a7');
 
         var lang = localStorage.getItem('algori-lang');
         if (lang !== 'es' && lang !== 'en') {

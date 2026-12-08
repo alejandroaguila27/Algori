@@ -18,19 +18,7 @@
   width: auto;
 }
 
-.logo-dark {
-  display: none;
-}
 
-:root[data-theme='dark'] .logo-light,
-[data-theme='dark'] .logo-light {
-  display: none;
-}
-
-:root[data-theme='dark'] .logo-dark,
-[data-theme='dark'] .logo-dark {
-  display: block;
-}
 
 .tagline {
   margin-top: 1.1rem;
@@ -51,7 +39,7 @@
 }
 
 .footer-whatsapp:hover {
-  color: var(--cyan);
+  color: var(--accent-ink);
   transform: translateX(2px);
 }
 
@@ -71,7 +59,7 @@
 
 .footer-col h3 {
   font-size: 0.8rem;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--ink);
@@ -107,10 +95,7 @@
 }
 
 .made {
-  background: var(--grad);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--accent-ink);
   font-weight: 700;
 }
 

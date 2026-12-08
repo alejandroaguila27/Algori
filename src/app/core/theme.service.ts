@@ -21,7 +21,10 @@ export class ThemeService {
       document.documentElement.setAttribute('data-theme', theme);
       document
         .querySelector('meta[name="theme-color"]')
-        ?.setAttribute('content', theme === 'dark' ? '#0A1322' : '#12355B');
+        ?.setAttribute('content', theme === 'dark' ? '#1A1D1E' : '#0F3D3E');
+      document
+        .getElementById('brand-icon')
+        ?.setAttribute('href', theme === 'dark' ? '/brand/algori_isotipo_modo_oscuro.svg?v=a3ad4d3584eb' : '/brand/algori_isotipo_modo_claro.svg?v=122361bc97a7');
     });
   }
 
